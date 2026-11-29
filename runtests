@@ -3,11 +3,13 @@
 
 import subprocess
 import sys
+import unittest
 
 from openwisp_utils.test.runner import (
     InvalidTestArgument,
     compile_test_label_pattern,
     parse_test_arguments,
+    validate_test_labels,
 )
 
 
@@ -19,18 +21,16 @@ def main():
         labels, flags = parse_test_arguments(
             sys.argv[1:], pattern, ("--failfast",), require_label=True
         )
+        validate_test_labels(labels)
     except InvalidTestArgument as error:
         print(error, file=sys.stderr)
         return 2
-    return subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "unittest",
-            *flags,
-            *[label.group(0) for label in labels],
-        ]
-    ).returncode
+    result = unittest.main(
+        module=None,
+        argv=[sys.argv[0], *flags, *[label.group(0) for label in labels]],
+        exit=False,
+    ).result
+    return 0 if result.wasSuccessful() else 1
 
 
 if __name__ == "__main__":
