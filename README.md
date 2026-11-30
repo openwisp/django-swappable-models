@@ -210,8 +210,8 @@ Here is the full API for `swapper`, which you may find useful in creating your r
 
 ## Running Tests
 
-Install the CI dependencies with `./install-ci-deps.sh`. Run `./runtests` for
-the tox matrix, or select a test with
+Install the test dependencies with `python -m pip install -r requirements-test.txt`.
+Run `./runtests` for the tox matrix, or select a test with
 `./runtests tests.test_swapper.SwapperTestCase.test_fields`.
 Set `DJANGO_SETTINGS_MODULE=tests.swap_settings` to run a focused test with
 swapped models. The default is `tests.settings`.

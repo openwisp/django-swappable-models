@@ -34,4 +34,9 @@ def main():
 
 
 if __name__ == "__main__":
+    # Keep the runner tests outside main so they can import it without recursion.
+    if len(sys.argv) == 1 or sys.argv[1:] == ["test_runner.py"]:
+        result = subprocess.run([sys.executable, "-m", "unittest", "test_runner.py"])
+        if result.returncode or len(sys.argv) > 1:
+            sys.exit(result.returncode)
     sys.exit(main())

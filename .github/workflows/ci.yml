@@ -67,7 +67,3 @@ jobs:
       - name: Test
         if: ${{ !cancelled() && steps.deps.conclusion == 'success' }}
         run: ./runtests
-
-      - name: Runner regression test
-        if: ${{ !cancelled() && steps.deps.conclusion == 'success' }}
-        run: python -m unittest test_runner.py
