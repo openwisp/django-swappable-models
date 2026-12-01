@@ -208,6 +208,14 @@ Here is the full API for `swapper`, which you may find useful in creating your r
 | `set_app_prefix(app_label, prefix)`           | Set a custom prefix for swappable settings (the default is the upper case `app_label`). This can be useful if the app has a long name or is part of a larger framework. This should be set at the top of your models.py.                                                                                                                                                       |
 | `join(app_label, model)`, `split(model)`      | Utilities for splitting and joining `"app.Model"` strings and `("app", "Model")` tuples.                                                                                                                                                                                                                                                                                       |
 
+## Running Tests
+
+Install the test dependencies with `python -m pip install -r requirements-test.txt`.
+Run `./runtests` for the tox matrix, or select a test with
+`./runtests tests.test_swapper.SwapperTestCase.test_fields`.
+Set `DJANGO_SETTINGS_MODULE=tests.swap_settings` to run a focused test with
+swapped models. The default is `tests.settings`.
+
 [undocumented]: https://code.djangoproject.com/ticket/19103
 [swapping the auth.User model]: https://docs.djangoproject.com/en/4.0/topics/auth/customizing/#auth-custom-user
 [openwisp-users]: https://github.com/openwisp/openwisp-users#extend-openwisp-users

@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     name: Python==${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
@@ -28,6 +28,9 @@ jobs:
           - "3.13"
           - "3.14"
           - "3.15"
+        include:
+          - python-version: "3.13"
+            review_default: true # Used by on-demand AI reviews
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,18 +39,33 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python ${{ matrix.python-version }}
+        id: python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Identify runner image
+        id: platform
+        run: echo "image_os=$ImageOS" >> "$GITHUB_OUTPUT"
+
+      - name: Cache pip downloads
+        id: cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/pip
+          key: >-
+            ${{ format('{0}-{1}-{2}-pip-{3}-{4}', runner.os, runner.arch,
+                steps.platform.outputs.image_os, steps.python.outputs.python-version,
+                hashFiles('requirements-test.txt', 'requirements.txt', 'requirements-qa.txt', 'setup.py',
+                'install-ci-deps.sh', 'install-dev.sh')) }}
+
       - name: Install dependencies
         id: deps
-        run: |
-          pip install -U -r requirements-test.txt
+        run: ./install-ci-deps.sh
 
       - name: QA checks
         run: ./run-qa-checks
 
       - name: Test
         if: ${{ !cancelled() && steps.deps.conclusion == 'success' }}
-        run: tox
+        run: ./runtests
