@@ -12,8 +12,6 @@ Dependencies
 
 - Added support for Django ``5.1`` and ``5.2``,
 - Added support for Python ``3.11``, ``3.12`` and ``3.13``.
-- Added support for Django ``6.0`` and ``6.1``.
-- Added support for Python ``3.14`` and ``3.15``.
 - Dropped support for Python < 3.9.
 - Dropped support for Django < 4.2.
 
