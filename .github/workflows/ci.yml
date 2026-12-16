@@ -26,6 +26,8 @@ jobs:
           - "3.11"
           - "3.12"
           - "3.13"
+          - "3.14"
+          - "3.15"
         include:
           - python-version: "3.13"
             review_default: true # Used by on-demand AI reviews
