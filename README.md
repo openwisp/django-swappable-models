@@ -1,7 +1,5 @@
 # Swapper
 
-[![Dependency monitoring](https://img.shields.io/librariesio/release/github/openwisp/django-swappable-models)](https://libraries.io/github/openwisp/django-swappable-models)
-
 #### Django Swappable Models - No longer only for auth.User!
 
 Swapper is an unofficial API for the [undocumented] but very powerful Django
@@ -12,7 +10,6 @@ arbitrary swappable models in your own reusable apps.
 [![Latest PyPI Release](https://img.shields.io/pypi/v/swapper.svg)](https://pypi.org/project/swapper)
 [![Release Notes](https://img.shields.io/github/release/openwisp/django-swappable-models.svg)](https://github.com/wq/django-swappable-models/releases)
 [![License](https://img.shields.io/pypi/l/swapper.svg)](https://github.com/openwisp/django-swappable-models/blob/master/LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/openwisp/django-swappable-models.svg)](https://github.com/openwisp/django-swappable-models/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/openwisp/django-swappable-models.svg)](https://github.com/openwisp/django-swappable-models/network)
 
 ## Requirements
